@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LearnCast Hub – Your Academic Partner</title>
-<meta name="description" content="University admission processing, project and research writing, CBT exam preparation and building, data analysis, and agent partnership services across Nigeria.">
-<meta property="og:title" content="LearnCast Hub – Your Academic Partner">
-<meta property="og:description" content="University admission processing, project and research writing, CBT exam preparation and building, data analysis, and agent partnership services across Nigeria.">
+<meta name="description" content="Academic research assistance from undergraduate to PhD level — project proposals, complete Chapter 1 to 5 projects, data analysis, assignments, data entry, and website development across Nigeria.">
+<meta property="og:title" content="LearnCast Hub – Academic Research Partner">
+<meta property="og:description" content="Academic research assistance from undergraduate to PhD level — project proposals, complete Chapter 1 to 5 projects, data analysis, assignments, data entry, and website development across Nigeria.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
   :root {
+    color-scheme: light;
     --bg: #d9deca;
     --bg2: #cfd5be;
     --surface: #ffffff;
@@ -31,9 +32,10 @@
     --accent2-wash: rgba(86, 152, 247, 0.34);
     --accent3: #9d17d8;
     --accent3-wash: rgba(157, 23, 216, 0.12);
-    --marker-yellow: rgba(244, 196, 68, 0.42);
+    --marker-yellow: rgba(244, 196, 68, 0.44);
     --marker-yellow-soft: rgba(244, 196, 68, 0.24);
     --marker-yellow-border: #cfa73e;
+    --marker-ink: #15171a;
     --green: #2f7d32;
     --green-shadow: #1e5420;
     --grad1: linear-gradient(135deg, #e89b24, #2563eb);
@@ -43,7 +45,7 @@
     --input-bg: #ffffff;
     --input-border: #b0b69f;
     --input-text: #15171a;
-    --overlay-bg: rgba(21, 23, 26, 0.46);
+    --overlay-bg: rgba(21, 23, 26, 0.48);
     --hover-subtle: rgba(21, 23, 26, 0.05);
     --hover-med: rgba(21, 23, 26, 0.1);
     --border-soft: #b8bda7;
@@ -61,59 +63,76 @@
     --shadow-card-hover: 0 6px 0 #8d937b;
     --shadow-panel: 0 8px 0 rgba(21, 23, 26, 0.08), 0 18px 40px rgba(21, 23, 26, 0.08);
     --dot-color: rgba(63, 73, 50, 0.16);
+    --body-tint: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(169, 184, 146, 0.18) 100%);
+    --logo-border: #15171a;
+    --logo-shadow: #15171a;
+    --logo-ring: rgba(255, 255, 255, 0.9);
+    --canvas-opacity: 0.15;
+    --canvas-filter: saturate(0.28) sepia(0.32) contrast(0.9);
+    --blob-opacity: 0.16;
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 14px;
   }
 
-  html.light-mode {
-    --bg: #e5e7db;
-    --bg2: #dadec9;
-    --surface: #ffffff;
-    --surface2: #f6f7f2;
-    --surface3: #ebede3;
-    --panel: #eeefe7;
-    --border: #c1c6b2;
-    --border-strong: #939982;
-    --text: #15171a;
-    --text-soft: #2e312b;
-    --muted: #4b4f45;
-    --accent: #e89b24;
-    --accent-hover: #f2a830;
-    --accent-shadow: #a6690c;
+  html.dark-mode {
+    color-scheme: dark;
+    --bg: #141612;
+    --bg2: #1a1d17;
+    --surface: #232720;
+    --surface2: #191c16;
+    --surface3: #1e211b;
+    --panel: #1d201a;
+    --border: #373d31;
+    --border-strong: #535c49;
+    --text: #f2f3ec;
+    --text-soft: #d5d9cb;
+    --muted: #a8b09d;
+    --accent: #f0a42a;
+    --accent-hover: #f7b340;
+    --accent-shadow: #9a6209;
     --accent-ink: #15171a;
-    --accent-text-dark: #9c620a;
-    --accent2: #2563eb;
-    --accent2-wash: rgba(86, 152, 247, 0.32);
-    --accent3: #9d17d8;
-    --accent3-wash: rgba(157, 23, 216, 0.1);
-    --marker-yellow: rgba(244, 196, 68, 0.45);
-    --marker-yellow-soft: rgba(244, 196, 68, 0.24);
-    --marker-yellow-border: #cfa73e;
-    --green: #2f7d32;
-    --green-shadow: #1e5420;
-    --nav-bg: rgba(235, 237, 227, 0.94);
-    --nav-bg-scrolled: rgba(226, 229, 215, 0.98);
-    --input-bg: #ffffff;
-    --input-border: #b8bda7;
-    --input-text: #15171a;
-    --overlay-bg: rgba(21, 23, 26, 0.42);
-    --hover-subtle: rgba(21, 23, 26, 0.04);
-    --hover-med: rgba(21, 23, 26, 0.09);
-    --border-soft: #c1c6b2;
-    --muted-link: #3f433a;
-    --muted-link-hover: #15171a;
-    --hamburger-color: #15171a;
-    --accent-subtle: rgba(244, 196, 68, 0.22);
-    --accent-border: #cfa73e;
-    --btn-outline-border: #b8bda7;
-    --partners-color: #4a4e44;
-    --partners-hover: #15171a;
-    --chat-input-bg: #ffffff;
-    --theme-btn-bg: #f6f7f2;
-    --shadow-card: 0 4px 0 #c1c6b2;
-    --shadow-card-hover: 0 6px 0 #939982;
-    --dot-color: rgba(63, 73, 50, 0.13);
+    --accent-text-dark: #f7c95c;
+    --accent2: #7db4ff;
+    --accent2-wash: rgba(59, 130, 246, 0.28);
+    --accent3: #c084fc;
+    --accent3-wash: rgba(192, 132, 252, 0.16);
+    --marker-yellow: rgba(244, 196, 68, 0.22);
+    --marker-yellow-soft: rgba(244, 196, 68, 0.11);
+    --marker-yellow-border: #a68224;
+    --marker-ink: #fcd97a;
+    --green: #388e3c;
+    --green-shadow: #1b4d1e;
+    --nav-bg: rgba(20, 22, 18, 0.92);
+    --nav-bg-scrolled: rgba(20, 22, 18, 0.98);
+    --input-bg: #161914;
+    --input-border: #424a3b;
+    --input-text: #f2f3ec;
+    --overlay-bg: rgba(0, 0, 0, 0.72);
+    --hover-subtle: rgba(255, 255, 255, 0.06);
+    --hover-med: rgba(255, 255, 255, 0.12);
+    --border-soft: #3d4436;
+    --muted-link: #b8bfb0;
+    --muted-link-hover: #f2f3ec;
+    --hamburger-color: #f2f3ec;
+    --accent-subtle: rgba(244, 196, 68, 0.14);
+    --accent-border: #a68224;
+    --btn-outline-border: #4c5544;
+    --partners-color: #b4bca9;
+    --partners-hover: #f2f3ec;
+    --chat-input-bg: #161914;
+    --theme-btn-bg: #232720;
+    --shadow-card: 0 4px 0 #0c0e0b;
+    --shadow-card-hover: 0 6px 0 #090a08;
+    --shadow-panel: 0 8px 0 rgba(0, 0, 0, 0.35), 0 18px 40px rgba(0, 0, 0, 0.35);
+    --dot-color: rgba(210, 220, 190, 0.1);
+    --body-tint: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(0, 0, 0, 0.28) 100%);
+    --logo-border: #f0a42a;
+    --logo-shadow: #090a08;
+    --logo-ring: rgba(240, 164, 42, 0.22);
+    --canvas-opacity: 0.22;
+    --canvas-filter: saturate(0.5);
+    --blob-opacity: 0.14;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -124,7 +143,7 @@
     background-color: var(--bg);
     background-image:
       radial-gradient(var(--dot-color) 1.15px, transparent 1.15px),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(169, 184, 146, 0.18) 100%);
+      var(--body-tint);
     background-size: 24px 24px, 100% 100%;
     color: var(--text);
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -140,8 +159,9 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.16;
-    filter: saturate(0.28) sepia(0.32) contrast(0.9);
+    opacity: var(--canvas-opacity);
+    filter: var(--canvas-filter);
+    transition: opacity .25s ease;
   }
 
   /* ── NAV (clean flat sage top bar) ── */
@@ -153,7 +173,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 0.85rem 2.5rem;
+    padding: 0.8rem 2.5rem;
     background: var(--nav-bg);
     backdrop-filter: blur(12px);
     border-bottom: 1.5px solid var(--border);
@@ -163,38 +183,55 @@
   nav.scrolled {
     background: var(--nav-bg-scrolled);
     border-bottom-color: var(--border-strong);
-    box-shadow: 0 3px 0 rgba(21, 23, 26, 0.06);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
   }
 
   .logo {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 1.2rem;
+    font-size: 1.22rem;
     font-weight: 800;
     letter-spacing: -0.03em;
     color: var(--text);
     display: flex;
     align-items: center;
-    gap: .6rem;
+    gap: .7rem;
     white-space: nowrap;
     flex-shrink: 0;
   }
 
   .logo > span > span {
-    color: var(--accent-text-dark) !important;
+    color: var(--marker-ink) !important;
     background: var(--marker-yellow);
-    padding: 0.05em 0.28em;
+    padding: 0.06em 0.3em;
     border-radius: 4px;
     margin-left: 0.12em;
   }
 
   .logo-icon {
-    width: 34px; height: 34px;
+    width: 40px; height: 40px;
     background: var(--accent);
-    border: 1.5px solid var(--accent-shadow);
-    box-shadow: 0 2px 0 var(--accent-shadow);
-    border-radius: var(--radius-sm);
+    border: 2px solid var(--logo-border);
+    box-shadow: 2px 3px 0 var(--logo-shadow), 0 0 0 3px var(--logo-ring);
+    border-radius: 50%;
+    overflow: hidden;
     display: flex; align-items: center; justify-content: center;
-    font-size: .95rem;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+
+  .logo:hover .logo-icon {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 4px 0 var(--logo-shadow), 0 0 0 3px var(--logo-ring);
+  }
+
+  .logo-icon img,
+  .modal-logo .icon img,
+  .chat-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .nav-links {
@@ -389,7 +426,7 @@
     border: 1px dashed var(--marker-yellow-border);
     border-radius: 4px;
     background: var(--marker-yellow);
-    color: var(--text);
+    color: var(--marker-ink);
     font-family: 'IBM Plex Mono', monospace;
     font-size: .74rem;
     font-weight: 600;
@@ -505,7 +542,7 @@
     width: min(460px, 42vw);
     height: min(460px, 42vw);
     pointer-events: none;
-    opacity: 0.16;
+    opacity: var(--blob-opacity);
     filter: saturate(0.45) contrast(0.95);
     z-index: 1;
   }
@@ -537,7 +574,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .08em;
-    color: var(--text);
+    color: var(--marker-ink);
     background: var(--marker-yellow);
     padding: 0.18rem 0.55rem;
     border-radius: 3px;
@@ -718,7 +755,7 @@
   .agent-highlight p { color: var(--text-soft); font-size: .85rem; line-height: 1.55; }
 
   .agent-highlight strong {
-    color: var(--text) !important;
+    color: var(--marker-ink) !important;
     background: var(--marker-yellow);
     padding: 0 0.28em;
     border-radius: 3px;
@@ -733,7 +770,7 @@
     background: var(--marker-yellow);
     border: 1px solid var(--marker-yellow-border);
     border-radius: var(--radius-sm);
-    color: var(--text);
+    color: var(--marker-ink);
     font-size: .82rem;
     font-weight: 700;
   }
@@ -782,9 +819,9 @@
     font-weight: 700 !important;
     background: linear-gradient(transparent 14%, var(--marker-yellow) 14%, var(--marker-yellow) 92%, transparent 92%) !important;
     -webkit-background-clip: border-box !important;
-    -webkit-text-fill-color: var(--text) !important;
+    -webkit-text-fill-color: var(--marker-ink) !important;
     background-clip: border-box !important;
-    color: var(--text) !important;
+    color: var(--marker-ink) !important;
     display: inline-block;
     padding: 0 0.25em;
     border-radius: 3px;
@@ -1060,13 +1097,15 @@
   }
 
   .modal-logo .icon {
-    width: 38px; height: 38px;
+    width: 40px; height: 40px;
     background: var(--accent);
-    border: 1.5px solid var(--accent-shadow);
-    box-shadow: 0 2px 0 var(--accent-shadow);
-    border-radius: var(--radius-sm);
+    border: 2px solid var(--logo-border);
+    box-shadow: 2px 3px 0 var(--logo-shadow), 0 0 0 3px var(--logo-ring);
+    border-radius: 50%;
+    overflow: hidden;
     display: flex; align-items: center; justify-content: center;
     font-size: 1rem;
+    flex-shrink: 0;
   }
 
   .modal-logo span {
@@ -1298,10 +1337,12 @@
   }
 
   .chat-avatar {
-    width: 36px; height: 36px;
-    border-radius: var(--radius-sm);
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    overflow: hidden;
     background: var(--accent);
-    border: 1.5px solid var(--accent-shadow);
+    border: 2px solid var(--logo-border);
+    box-shadow: 1px 2px 0 var(--logo-shadow);
     display: flex; align-items: center; justify-content: center;
     font-size: .95rem;
     flex-shrink: 0;
@@ -1543,7 +1584,8 @@
 <!-- Nav -->
 <nav>
   <div class="logo">
-    <div class="logo-icon">🎓</div>
+    <!-- Replace src below with any custom external logo URL anytime -->
+    <div class="logo-icon"><img src="/assets/images/learncast-logo.jpg" alt="LearnCast Hub logo"></div>
     <span>LearnCast<span style="color:var(--accent)">Hub</span></span>
   </div>
   <ul class="nav-links">
@@ -1604,12 +1646,12 @@
     </svg>
   </div>
 
-  <div class="hero-badge reveal">✦ Nigeria's #1 Academic Partner</div>
+  <div class="hero-badge reveal">✦ Nigeria's #1 Academic Research Partner</div>
 
-  <h1 class="reveal">Empower Your <span>Academic</span> Journey</h1>
+  <h1 class="reveal">Empower Your <span>Academic</span> Research</h1>
 
   <p class="hero-sub reveal">
-    University admission processing, project & research writing (UG to PhD), CBT exam prep for WAEC/NECO/NABTAB/GCE/JAMB, CBT examination building, data analysis, and more — all in one trusted platform.
+    Expert academic research assistance from undergraduate to PhD level — project proposals, complete projects from Chapter 1 to Chapter 5, project data analysis, assignments, data entry, and website development — trusted by students across Nigeria.
   </p>
 
   <div class="hero-actions reveal">
@@ -1619,19 +1661,19 @@
 
   <div class="hero-stats reveal">
     <div class="stat">
-      <span class="stat-val">+2,800</span>
+      <span class="stat-val">+3,000</span>
       <span class="stat-label">Students Assisted</span>
     </div>
     <div class="stat">
-      <span class="stat-val">+350</span>
+      <span class="stat-val">+700</span>
       <span class="stat-label">Projects Completed</span>
     </div>
     <div class="stat">
-      <span class="stat-val">+120</span>
+      <span class="stat-val">+150</span>
       <span class="stat-label">Active Agents</span>
     </div>
     <div class="stat">
-      <span class="stat-val">+40</span>
+      <span class="stat-val">+57</span>
       <span class="stat-label">Partner Schools</span>
     </div>
   </div>
@@ -1639,68 +1681,65 @@
 
 <!-- Partners -->
 <div class="partners" style="position:relative;z-index:1;">
-  <p class="partners-label">Trusted by institutions across Nigeria</p>
+  <p class="partners-label">Trusted across The Polytechnic, Ibadan, polytechnics, colleges of education &amp; universities in Nigeria</p>
   <div class="partners-logos">
+    <span class="partner-logo">🏛 The Polytechnic, Ibadan</span>
     <span class="partner-logo">🏛 UNILAG</span>
     <span class="partner-logo">🏛 UI Ibadan</span>
     <span class="partner-logo">🏛 OAU Ile-Ife</span>
     <span class="partner-logo">🏛 UNIBEN</span>
     <span class="partner-logo">🏛 LASU</span>
     <span class="partner-logo">🏛 AAUA</span>
+    <span class="partner-logo">🏛 Polytechnics Nationwide</span>
+    <span class="partner-logo">🏛 Colleges of Education Nationwide</span>
   </div>
+  <p style="text-align:center;color:var(--muted);font-size:.88rem;max-width:68ch;margin:1.35rem auto 0;line-height:1.6;">
+    Helping students at The Polytechnic, Ibadan, polytechnics, colleges of education, and universities across Nigeria with project writing, proposals, data analysis, assignments, and academic research.
+    <a href="#contact" style="color:var(--accent2);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;">Contact us →</a>
+  </p>
 </div>
 
 <!-- Services -->
 <section id="services">
   <p class="section-label reveal">What We Offer</p>
   <h2 class="section-title reveal">Our Core Services</h2>
-  <p class="section-sub reveal">From admission to graduation — we've got every step of your academic journey covered with expert support and cutting-edge tools.</p>
+  <p class="section-sub reveal">Dedicated academic research assistance from undergraduate to PhD level — covering proposals, full Chapter 1 to Chapter 5 projects, data analysis, assignments, plus data entry and website development.</p>
 
   <div class="services-grid">
     <div class="service-card reveal">
-      <div class="service-icon" style="background:rgba(249,115,22,.12);color:#f97316;">🎓</div>
-      <h3>University Admission Processing</h3>
-      <p>Expert guidance through JAMB, WAEC, NECO, and university-specific admission processes for Nigerian students seeking placement in top institutions.</p>
+      <div class="service-icon" style="background:rgba(249,115,22,.12);color:#f97316;">📄</div>
+      <h3>Project Proposal Writing</h3>
+      <p>Well-structured research proposals with clear problem statements, objectives, research questions, hypotheses, methodology, and proper referencing — ready for supervisor approval.</p>
     </div>
     <div class="service-card reveal">
       <div class="service-icon" style="background:rgba(124,58,237,.12);color:#7c3aed;">📝</div>
-      <h3>Project & Research Writing</h3>
-      <p>Professional research assistance from undergraduate to PhD level — proposals, literature reviews, data analysis, and complete project write-ups.</p>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-icon" style="background:rgba(6,182,212,.12);color:#06b6d4;">💻</div>
-      <h3>CBT Examination Building</h3>
-      <p>Custom Computer-Based Testing platforms built for your school — question banks, scoring, timer management, result analytics, and student management.</p>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-icon" style="background:rgba(249,115,22,.12);color:#f97316;">📚</div>
-      <h3>CBT Exam Prep — WAEC, NECO, NABTAB, GCE & JAMB</h3>
-      <p>Prepare for national exams with our Computer-Based Testing platform featuring real past questions across WAEC, NECO, NABTAB, GCE, and JAMB syllabuses. Practice under timed conditions and track your progress — trusted by students across Nigeria.</p>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-icon" style="background:rgba(16,185,129,.12);color:#10b981;">📋</div>
-      <h3>Examination Question Structuring</h3>
-      <p>We type, format, and structure your exam questions professionally — multiple choice, theory, fill-in-the-blank, with proper marking schemes.</p>
+      <h3>Full Project Writing (Chapter 1 – 5)</h3>
+      <p>Complete project, dissertation, and thesis writing from Chapter 1 through Chapter 5 — introduction, literature review, methodology, data presentation, summary, conclusion, and recommendations.</p>
     </div>
     <div class="service-card reveal">
       <div class="service-icon" style="background:rgba(249,115,22,.12);color:#f97316;">📊</div>
-      <h3>Data Analysis</h3>
-      <p>Statistical analysis using SPSS, Excel, and R — for academic research, surveys, and institutional reporting. Presented with clear tables and charts.</p>
+      <h3>Project Data Analysis</h3>
+      <p>Accurate statistical analysis for academic projects using SPSS, Excel, and R — hypothesis testing, regression, correlation, ANOVA, and clear interpretation with tables and charts.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon" style="background:rgba(6,182,212,.12);color:#06b6d4;">📚</div>
+      <h3>Assignments &amp; Research Assistance</h3>
+      <p>Reliable academic help with coursework assignments, term papers, seminar write-ups, literature reviews, and research tasks from undergraduate (ND/HND/BSc) to Masters and PhD level.</p>
     </div>
     <div class="service-card reveal">
       <div class="service-icon" style="background:rgba(124,58,237,.12);color:#7c3aed;">⌨️</div>
       <h3>Data Entry Services</h3>
-      <p>Accurate and fast data entry for schools, businesses, and individuals. Spreadsheet formatting, database population, and document digitization.</p>
+      <p>Accurate and fast data entry for students, researchers, businesses, and institutions. Questionnaire coding, spreadsheet formatting, database population, and document digitization.</p>
     </div>
     <div class="service-card reveal">
       <div class="service-icon" style="background:rgba(6,182,212,.12);color:#06b6d4;">🌐</div>
       <h3>Website Development</h3>
-      <p>Professional school and business websites built to your specifications — responsive, fast, and functional with modern design.</p>
+      <p>Professional school, portfolio, and business websites built to your specifications — responsive, fast, and functional with modern design.</p>
     </div>
     <div class="service-card reveal">
       <div class="service-icon" style="background:rgba(16,185,129,.12);color:#10b981;">🤝</div>
       <h3>Agent Partnership Program</h3>
-      <p>Join our network and earn commissions by referring clients. Up to 10% on CBT/website referrals and ₦5,000 per project student referred.</p>
+      <p>Join our network and earn commissions by referring clients. Up to 10% on website development referrals and ₦5,000 per project or research student referred.</p>
     </div>
   </div>
 </section>
@@ -1712,22 +1751,22 @@
       <p class="section-label">For Agents</p>
       <h2 class="section-title">Earn While You Refer</h2>
       <p style="color:var(--muted);font-size:.9rem;line-height:1.65;margin-bottom:1.75rem;">
-        Partner with LearnCast Hub and earn real income by connecting people with our services. No upfront cost — just refer and earn.
+        Partner with LearnCast Hub and earn real income by connecting students, researchers, and businesses with our services. No upfront cost — just refer and earn.
       </p>
 
       <div class="agent-highlight">
         <span class="emoji">💰</span>
         <div>
-          <h4>CBT & Website Referral</h4>
-          <p>Earn <strong style="color:var(--accent)">10% commission</strong> for every school or business you bring that needs a CBT platform or website built.</p>
+          <h4>Website Development Referral</h4>
+          <p>Earn <strong style="color:var(--accent)">10% commission</strong> for every school, brand, or business you bring that needs a website built.</p>
         </div>
       </div>
 
       <div class="agent-highlight">
         <span class="emoji">📚</span>
         <div>
-          <h4>Project Writing Referral</h4>
-          <p>Earn <strong style="color:var(--accent)">₦5,000 flat</strong> for every student you refer who needs project or research writing assistance.</p>
+          <h4>Project &amp; Research Referral</h4>
+          <p>Earn <strong style="color:var(--accent)">₦5,000 flat</strong> for every student you refer who needs proposal, Chapter 1–5 project, or research writing assistance.</p>
         </div>
       </div>
 
@@ -1741,7 +1780,7 @@
       <div style="background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:2rem;">
         <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">💸 Agent Earnings Calculator</h3>
         <div style="margin-bottom:1rem;">
-          <label style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:.4rem;">CBT/Website Referrals per Month</label>
+          <label style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:.4rem;">Website Referrals per Month</label>
           <input type="range" id="cbtSlider" min="0" max="20" value="3" style="width:100%;accent-color:var(--accent);" oninput="calcEarnings()">
           <div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)"><span>0</span><span id="cbtVal">3</span><span>20</span></div>
         </div>
@@ -1752,8 +1791,8 @@
         </div>
         <div style="background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2);border-radius:14px;padding:1.25rem;text-align:center;">
           <div style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem;">Estimated Monthly Earnings</div>
-          <div id="earningsVal" style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">₦40,000</div>
-          <div style="font-size:.75rem;color:var(--muted);margin-top:.25rem;">*Estimate based on avg CBT deal ₦80k</div>
+          <div id="earningsVal" style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">₦49,000</div>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:.25rem;">*Estimate based on avg website deal ₦80k</div>
         </div>
       </div>
     </div>
@@ -1772,22 +1811,22 @@
     <div class="step reveal">
       <div class="step-num">1</div>
       <h3>Create Your Account</h3>
-      <p>Sign up in under 2 minutes as a student, school, or agent. No upfront payment required.</p>
+      <p>Sign up in under 2 minutes as a student, researcher, business, or agent. No upfront payment required.</p>
     </div>
     <div class="step reveal">
       <div class="step-num">2</div>
       <h3>Choose Your Service</h3>
-      <p>Browse our services — admission, project writing, CBT, data analysis — and select what you need.</p>
+      <p>Select what you need — project proposal, Chapter 1–5 writing, data analysis, assignment, data entry, or website development.</p>
     </div>
     <div class="step reveal">
       <div class="step-num">3</div>
-      <h3>Contact & Discuss</h3>
-      <p>Chat directly with our team on WhatsApp. We understand your needs and give you a clear quote.</p>
+      <h3>Contact &amp; Discuss</h3>
+      <p>Chat directly with our team on WhatsApp. Share your topic, department, or brief and get a clear quote.</p>
     </div>
     <div class="step reveal">
       <div class="step-num">4</div>
       <h3>Get Results</h3>
-      <p>We deliver quality work on time. Students get projects, schools get CBT platforms, agents get commissions.</p>
+      <p>We deliver well-researched academic work, clean data analysis, and modern websites on time — while agents earn commissions.</p>
     </div>
   </div>
 </section>
@@ -1797,24 +1836,24 @@
   <div style="text-align:center;">
     <p class="section-label reveal">Contact Us</p>
     <h2 class="section-title reveal">Reach Out Anytime</h2>
-    <p class="section-sub reveal" style="margin:0 auto 0;">Connect with us on WhatsApp for fast, direct response from our team.</p>
+    <p class="section-sub reveal" style="margin:0 auto 0;">Students from The Polytechnic, Ibadan, polytechnics, colleges of education, and universities across Nigeria — connect with us on WhatsApp for fast, direct support.</p>
   </div>
 
   <div class="contact-grid">
     <div class="contact-card reveal">
       <div class="icon" style="background:rgba(16,185,129,.12);color:#10b981;">📝</div>
-      <h4>Project & Research Writing</h4>
-      <p>For students who need help with undergraduate, masters, or PhD project writing and research.</p>
-      <a href="https://wa.me/2347059173318?text=Hello%2C%20I%20need%20help%20with%20my%20project%20writing." target="_blank" class="wa-link">
+      <h4>Projects, Proposals &amp; Research</h4>
+      <p>For undergraduate (ND/HND/BSc), Masters, and PhD students needing proposals, Chapter 1–5 projects, data analysis, or assignments.</p>
+      <a href="https://wa.me/2347059173318?text=Hello%2C%20I%20need%20help%20with%20my%20academic%20project%20and%20research." target="_blank" class="wa-link">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.986l6.266-1.445A11.937 11.937 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.96 0-3.797-.527-5.376-1.443l-.385-.228-3.984.918.953-3.877-.25-.4A9.803 9.803 0 012.182 12C2.182 6.587 6.587 2.182 12 2.182S21.818 6.587 21.818 12c0 5.414-4.405 9.818-9.818 9.818z"/></svg>
         +234 705 917 3318
       </a>
     </div>
     <div class="contact-card reveal">
-      <div class="icon" style="background:rgba(124,58,237,.12);color:#7c3aed;">🏫</div>
-      <h4>Schools & Institutions</h4>
-      <p>For schools wanting CBT platforms, websites, question structuring, or bulk examination services.</p>
-      <a href="https://wa.me/2349011105681?text=Hello%2C%20we%20are%20interested%20in%20building%20a%20CBT%20platform%20for%20our%20school." target="_blank" class="wa-link">
+      <div class="icon" style="background:rgba(124,58,237,.12);color:#7c3aed;">🌐</div>
+      <h4>Data Entry &amp; Web Development</h4>
+      <p>For students, researchers, and businesses needing fast data entry, spreadsheet formatting, or custom website development.</p>
+      <a href="https://wa.me/2349011105681?text=Hello%2C%20I%20am%20interested%20in%20data%20entry%20or%20website%20development%20services." target="_blank" class="wa-link">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.986l6.266-1.445A11.937 11.937 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.96 0-3.797-.527-5.376-1.443l-.385-.228-3.984.918.953-3.877-.25-.4A9.803 9.803 0 012.182 12C2.182 6.587 6.587 2.182 12 2.182S21.818 6.587 21.818 12c0 5.414-4.405 9.818-9.818 9.818z"/></svg>
         +234 901 110 5681
       </a>
@@ -1833,8 +1872,8 @@
 
 <!-- CTA Strip -->
 <div class="cta-strip">
-  <h2 class="reveal">Ready to Take the Next Step?</h2>
-  <p class="reveal">Join thousands of students and institutions who trust LearnCast Hub for academic excellence and digital solutions.</p>
+  <h2 class="reveal">Ready to Complete Your Research with Confidence?</h2>
+  <p class="reveal">Join 3,000+ students from undergraduate to PhD level who trust LearnCast Hub for proposals, Chapter 1–5 projects, data analysis, and assignments.</p>
   <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;" class="reveal">
     <button class="btn btn-primary" onclick="openModal()">🚀 Create Free Account</button>
     <a href="https://wa.me/2347059173318" target="_blank" class="btn btn-ghost">💬 Chat on WhatsApp</a>
@@ -1846,20 +1885,20 @@
   <div class="footer-grid">
     <div class="footer-brand">
       <div class="logo">
-        <div class="logo-icon">🎓</div>
+        <div class="logo-icon"><img src="/assets/images/learncast-logo.jpg" alt="LearnCast Hub logo"></div>
         <span>LearnCast<span style="color:var(--accent)">Hub</span></span>
       </div>
-      <p>Nigeria's trusted academic partner — from admission to graduation and beyond.</p>
+      <p>Nigeria's trusted academic research partner — helping students across universities, polytechnics, and colleges of education from proposal to Chapter 5.</p>
     </div>
     <div class="footer-col">
       <h4>Services</h4>
       <ul>
-        <li><a href="#services">Admission Help</a></li>
-        <li><a href="#services">Project Writing</a></li>
-        <li><a href="#services">CBT Platform</a></li>
-        <li><a href="#services">Exam Prep</a></li>
+        <li><a href="#services">Project Proposals</a></li>
+        <li><a href="#services">Chapter 1–5 Projects</a></li>
         <li><a href="#services">Data Analysis</a></li>
+        <li><a href="#services">Assignments &amp; Research</a></li>
         <li><a href="#services">Data Entry</a></li>
+        <li><a href="#services">Website Development</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -1891,7 +1930,7 @@
   <div class="modal">
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div class="modal-logo">
-      <div class="icon">🎓</div>
+      <div class="icon"><img src="/assets/images/learncast-logo.jpg" alt="LearnCast Hub logo"></div>
       <span>LearnCastHub</span>
     </div>
     <h2>Create Your Account</h2>
@@ -1920,10 +1959,10 @@
         <label>I am a…</label>
         <select id="signRole">
           <option value="">Select your role</option>
-          <option value="student">Student (Admission / Project)</option>
-          <option value="school">School / Institution</option>
+          <option value="student">Student (Proposal / Project / Assignment)</option>
+          <option value="researcher">Researcher (MSc / PhD / Data Analysis)</option>
           <option value="agent">Agent (Referral Partner)</option>
-          <option value="business">Business (Data / Website)</option>
+          <option value="business">Business (Data Entry / Website)</option>
         </select>
       </div>
       <div class="form-group">
@@ -1952,7 +1991,7 @@
 <!-- Chatbox -->
 <div class="chatbox" id="chatbox">
   <div class="chat-header">
-    <div class="chat-avatar">🎓</div>
+    <div class="chat-avatar"><img src="/assets/images/learncast-logo.jpg" alt="LearnCast Support"></div>
     <div class="chat-header-info">
       <h4>LearnCast Support</h4>
       <span>● Online now</span>
@@ -1964,12 +2003,12 @@
     <div class="chat-msg bot">You can ask me about our services, fees, or how to get started.</div>
   </div>
   <div class="chat-quick" id="quickBtns">
-    <button class="chat-quick-btn" onclick="quickAsk('Project writing services')">📝 Project Writing</button>
-    <button class="chat-quick-btn" onclick="quickAsk('University admission help')">🎓 Admission</button>
-    <button class="chat-quick-btn" onclick="quickAsk('CBT platform for my school')">💻 CBT Platform</button>
+    <button class="chat-quick-btn" onclick="quickAsk('Project proposal writing')">📄 Proposals</button>
+    <button class="chat-quick-btn" onclick="quickAsk('Chapter 1 to 5 project writing')">📝 Chapter 1–5</button>
+    <button class="chat-quick-btn" onclick="quickAsk('Project data analysis service')">📊 Data Analysis</button>
+    <button class="chat-quick-btn" onclick="quickAsk('Assignment and research help')">📚 Assignments</button>
+    <button class="chat-quick-btn" onclick="quickAsk('Website development service')">🌐 Website Dev</button>
     <button class="chat-quick-btn" onclick="quickAsk('Become an agent')">🤝 Agent Program</button>
-    <button class="chat-quick-btn" onclick="quickAsk('CBT exam prep for WAEC NECO JAMB')">📚 Exam Prep</button>
-    <button class="chat-quick-btn" onclick="quickAsk('Data analysis service')">📊 Data Analysis</button>
   </div>
   <div class="chat-input-row">
     <input class="chat-input" id="chatInput" placeholder="Type your message…" onkeydown="if(event.key==='Enter')sendChat()">
@@ -1979,27 +2018,36 @@
 
 <script>
 // ── Theme Toggle ──
-function toggleTheme() {
+function applyTheme(mode) {
   const html = document.documentElement;
-  const isLight = html.classList.toggle('light-mode');
-  document.getElementById('themeToggle').textContent = isLight ? '☀️' : '🌙';
-  localStorage.setItem('lch-theme', isLight ? 'light' : 'dark');
-  // Recalc nav background
+  const isDark = mode === 'dark';
+  html.classList.toggle('dark-mode', isDark);
+  html.classList.toggle('light-mode', !isDark);
+  html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  const btn = document.getElementById('themeToggle');
+  if (btn) {
+    btn.textContent = isDark ? '☀️' : '🌙';
+    btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    btn.setAttribute('aria-label', btn.title);
+  }
   updateNavBg();
+}
+
+function toggleTheme() {
+  const isDark = !document.documentElement.classList.contains('dark-mode');
+  const mode = isDark ? 'dark' : 'light';
+  applyTheme(mode);
+  localStorage.setItem('lch-theme', mode);
 }
 
 function updateNavBg() {
   document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 50);
 }
 
-// Restore saved theme
+// Restore saved theme (default to signature sage-olive light mode)
 (function initTheme() {
   const saved = localStorage.getItem('lch-theme');
-  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-  if (saved === 'light' || (!saved && prefersLight)) {
-    document.documentElement.classList.add('light-mode');
-    document.getElementById('themeToggle').textContent = '☀️';
-  }
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
 })();
 
 // ── Canvas Background ──
@@ -2148,55 +2196,55 @@ function calcEarnings() {
 
 // ── Chatbot ──
 const botResponses = {
-  'examprep': {
-    text: '📚 We offer CBT exam preparation for WAEC, NECO, NABTAB, GCE, and JAMB with real past questions from all syllabuses. Practice under timed conditions and track your scores. Contact us:\n📱 +234 901 110 5681',
-    wa: '2349011105681',
-    msg: 'Hello, I am interested in CBT exam preparation for WAEC, NECO, NABTAB, GCE, or JAMB.'
+  'proposal': {
+    text: '📄 We write clear, supervisor-ready project proposals with problem statements, objectives, research questions, hypotheses, and methodology (ND/HND/BSc to PhD).\n📱 +234 705 917 3318',
+    wa: '2347059173318',
+    msg: 'Hello, I need help writing my project proposal.'
   },
   'project': {
-    text: '📝 We offer project writing from HND, BSc, MSc, to PhD level. Pricing starts from ₦15,000 for undergraduate. Contact us:\n📱 +234 705 917 3318',
+    text: '📝 We write complete academic projects from Chapter 1 to Chapter 5 across undergraduate (ND/HND/BSc), MSc, and PhD levels. Pricing starts from ₦15,000 for undergraduate.\n📱 +234 705 917 3318',
     wa: '2347059173318',
-    msg: 'Hello, I need help with project writing.'
+    msg: 'Hello, I need help with Chapter 1 to 5 project writing.'
   },
-  'admission': {
-    text: '🎓 We help with JAMB, WAEC, university form processing and post-UTME. Contact us for a free consultation:\n📱 +234 705 917 3318',
+  'assignment': {
+    text: '📚 We assist students from universities, polytechnics (including The Polytechnic, Ibadan), and colleges of education nationwide with assignments, term papers, and research tasks.\n📱 +234 705 917 3318',
     wa: '2347059173318',
-    msg: 'Hello, I need help with university admission processing.'
+    msg: 'Hello, I need help with my academic assignment or research.'
   },
-  'cbt': {
-    text: '💻 We build custom CBT platforms for schools with student management, question banks, timers, and analytics. Contact:\n📱 +234 901 110 5681',
+  'website': {
+    text: '🌐 We build responsive, fast, modern websites for schools, portfolios, and businesses. Reach out to discuss your project:\n📱 +234 901 110 5681',
     wa: '2349011105681',
-    msg: 'Hello, I am interested in a CBT platform for my school.'
+    msg: 'Hello, I am interested in website development services.'
   },
   'agent': {
-    text: '🤝 As an agent, earn 10% on CBT/website referrals and ₦5,000 per student project referral. Contact to get started:\n📱 +234 901 110 5681',
+    text: '🤝 As an agent, earn 10% commission on website development referrals and ₦5,000 flat per project/research student referred. Contact us to get started:\n📱 +234 901 110 5681',
     wa: '2349011105681',
     msg: 'Hello, I want to become a LearnCast Hub agent.'
   },
   'data': {
-    text: '📊 We handle SPSS, Excel, and R data analysis for research projects. We also do data entry and formatting.\n📱 +234 705 917 3318',
+    text: '📊 We handle SPSS, Excel, and R project data analysis with clear tables, charts, and interpretation — plus accurate data entry services.\n📱 +234 705 917 3318',
     wa: '2347059173318',
-    msg: 'Hello, I need data analysis or data entry services.'
+    msg: 'Hello, I need project data analysis or data entry services.'
   },
   'fee': {
-    text: '💰 Our pricing depends on the service. UG projects from ₦15,000 | MSc from ₦35,000 | PhD from ₦70,000. CBT platforms are priced per school size. Contact us for a custom quote!',
+    text: '💰 Pricing depends on your level and scope. Undergraduate projects from ₦15,000 | MSc from ₦35,000 | PhD from ₦70,000. Proposals, assignments, data analysis, and websites are quoted clearly on WhatsApp!',
     wa: null
   },
   'default': {
-    text: 'I\'d love to help! For detailed assistance, please reach out directly on WhatsApp:\n\n📱 Projects: +234 705 917 3318\n📱 Schools/Agents: +234 901 110 5681',
+    text: 'I\'d love to help! For detailed academic research assistance, reach out directly on WhatsApp:\n\n📱 Projects & Research: +234 705 917 3318\n📱 Websites & Agents: +234 901 110 5681',
     wa: '2347059173318',
-    msg: 'Hello, I have a question about LearnCast Hub services.'
+    msg: 'Hello, I have a question about LearnCast Hub academic research services.'
   }
 };
 
 function getBotResponse(msg) {
   const lower = msg.toLowerCase();
-  if (lower.includes('project') || lower.includes('research') || lower.includes('write') || lower.includes('phd') || lower.includes('msc') || lower.includes('undergraduate')) return botResponses.project;
-  if (lower.includes('admission') || lower.includes('jamb') || lower.includes('university') || lower.includes('waec')) return botResponses.admission;
-  if (lower.includes('examprep') || lower.includes('waec') || lower.includes('neco') || lower.includes('nabtab') || lower.includes('gce') || lower.includes('jamb prep') || (lower.includes('jamb') && (lower.includes('practice') || lower.includes('past') || lower.includes('prep') || lower.includes('question')))) return botResponses.examprep;
-  if (lower.includes('cbt') || lower.includes('examination') || lower.includes('exam') || lower.includes('school') || lower.includes('website')) return botResponses.cbt;
+  if (lower.includes('proposal')) return botResponses.proposal;
+  if (lower.includes('assignment') || lower.includes('homework') || lower.includes('term paper') || lower.includes('seminar') || lower.includes('essay')) return botResponses.assignment;
+  if (lower.includes('data') || lower.includes('spss') || lower.includes('analysis') || lower.includes('excel') || lower.includes('entry')) return botResponses.data;
+  if (lower.includes('project') || lower.includes('chapter') || lower.includes('research') || lower.includes('thesis') || lower.includes('dissertation') || lower.includes('write') || lower.includes('phd') || lower.includes('msc') || lower.includes('undergraduate')) return botResponses.project;
+  if (lower.includes('website') || lower.includes('web dev') || lower.includes('site')) return botResponses.website;
   if (lower.includes('agent') || lower.includes('referral') || lower.includes('commission') || lower.includes('earn')) return botResponses.agent;
-  if (lower.includes('data') || lower.includes('spss') || lower.includes('analysis') || lower.includes('entry')) return botResponses.data;
   if (lower.includes('fee') || lower.includes('price') || lower.includes('cost') || lower.includes('how much') || lower.includes('pay')) return botResponses.fee;
   return botResponses.default;
 }
